@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Flowline · Python flowcharts</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M4 5h24M8 5v22M8 17h13V5" stroke="#5246dc" stroke-width="4.6" stroke-linejoin="round" />
+          <path d="M4 23h8v8H4zM17 13h8v8h-8z" fill="#5246dc" /></svg
+        >Flowline
+      </div>
+      <span class="divider"></span><span class="filename" id="name"></span
+      ><span id="dirty" title="Unsaved changes" hidden></span>
+      <div class="grow"></div>
+      <button id="new" data-icon="plus" title="New file (Alt+N)">New</button>
+      <button id="open" data-icon="folder" title="Open Python file (Ctrl+O)">Open</button>
+      <input type="file" id="file" accept=".py,.pyw,.txt" hidden />
+      <button id="save" data-icon="save" title="Save a Python copy (Ctrl+S)">Save .py</button>
+      <span class="divider"></span>
+      <div class="popup">
+        <button
+          class="primary"
+          id="export"
+          data-icon="download"
+          aria-expanded="false"
+          aria-controls="exports"
+        >
+          Export<span data-icon="down"></span>
+        </button>
+        <div id="exports" class="menu" hidden>
+          <button id="png" data-icon="photo">PNG image</button>
+          <button id="svg" data-icon="layers">SVG vector</button>
+          <button id="print" data-icon="printer">Print / Save PDF</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="editor" aria-label="Code editor">
+        <nav>
+          <span class="sectionTitle"><span data-icon="code"></span>Python</span>
+          <div class="grow"></div>
+          <div class="popup">
+            <button id="examples" aria-expanded="false" aria-controls="samples">
+              Examples<span data-icon="down"></span>
+            </button>
+            <div id="samples" class="menu" hidden></div>
+          </div>
+          <button
+            id="copy"
+            class="icon"
+            data-icon="copy"
+            title="Copy all code"
+            aria-label="Copy all code"
+          ></button>
+        </nav>
+        <div id="pad">
+          <div id="current"></div>
+          <div id="numbers" aria-hidden="true"></div>
+          <pre id="paint" aria-hidden="true"></pre>
+          <textarea
+            id="code"
+            spellcheck="false"
+            autocorrect="off"
+            autocomplete="off"
+            autocapitalize="off"
+            wrap="off"
+            aria-label="Python source"
+            placeholder="Paste Python code here…"
+          ></textarea>
+        </div>
+        <footer>
+          <span id="cursor"></span>
+          <div class="grow"></div>
+          <span>Spaces: 4</span><span>UTF-8</span>
+        </footer>
+      </section>
+      <div
+        id="split"
+        role="separator"
+        aria-label="Resize editor"
+        aria-orientation="vertical"
+        tabindex="0"
+      ></div>
+      <section id="preview" aria-label="Flowchart preview">
+        <nav>
+          <span class="sectionTitle"><span data-icon="flow"></span>Flowchart</span>
+          <span class="divider"></span>
+          <select id="scope" title="Choose module or function" aria-label="Chart scope">
+            <option>Module</option>
+          </select>
+          <div class="grow"></div>
+          <button id="walk" data-icon="play" title="Follow one possible path without executing code">
+            Walk through
+          </button>
+          <button
+            id="expand"
+            class="icon"
+            data-icon="expand"
+            title="Toggle full chart"
+            aria-label="Toggle full chart"
+          ></button>
+        </nav>
+        <div id="surface">
+          <div id="canvas"></div>
+          <div id="empty" hidden>
+            <span data-icon="flow"></span><strong>Your chart will appear here</strong>Paste Python code or
+            choose an example.
+          </div>
+          <div id="error" role="alert" hidden>
+            <b id="problem"></b>
+            <p id="detail"></p>
+            <button id="jump">Go to line</button>
+          </div>
+          <div id="notice" hidden></div>
+          <div id="zoom">
+            <button
+              class="icon"
+              id="minus"
+              data-icon="minus"
+              title="Zoom out"
+              aria-label="Zoom out"
+            ></button>
+            <button id="scale" title="Reset to 100%">100%</button>
+            <button class="icon" id="plus" data-icon="plus" title="Zoom in" aria-label="Zoom in"></button>
+            <span class="divider"></span
+            ><button id="fit" data-icon="fit" title="Fit entire flowchart">Fit</button>
+          </div>
+        </div>
+        <div id="steps" hidden>
+          <button
+            class="icon"
+            data-icon="back"
+            id="back"
+            title="Previous step"
+            aria-label="Previous step"
+          ></button>
+          <strong id="step"></strong>
+          <div class="grow"></div>
+          <span id="choices"></span>
+          <button
+            class="icon"
+            data-icon="close"
+            id="stop"
+            title="Stop walkthrough"
+            aria-label="Stop walkthrough"
+          ></button>
+        </div>
+        <footer>
+          <span id="status" role="status">Connecting…</span><button id="notes" hidden></button>
+          <div class="grow"></div>
+          <span id="count"></span>
+        </footer>
+      </section>
+    </main>
+    <div id="toast" role="status" hidden></div>
+    <div id="paper"></div>
+  </body>
+</html>
